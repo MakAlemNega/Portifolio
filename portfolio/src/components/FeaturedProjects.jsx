@@ -1,41 +1,50 @@
-import "../Styles.css";
+import { Link } from "react-router-dom";
+
 function FeaturedProjects() {
+  const projects = [
+    {
+      title: "Gas Station Finder",
+      description:
+        "A mobile solution for locating nearby gas stations and fuel availability.",
+    },
+    {
+      title: "Parking Occupancy Detection",
+      description:
+        "Computer vision system for monitoring parking space availability.",
+    },
+    {
+      title: "Secure Office Network",
+      description:
+        "Designed and documented a secure small-office network infrastructure.",
+    },
+  ];
+
   return (
-    <div>
-      <h2 className="text-3xl font-bold mb-6">Featured Projects</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {/* Project 1 */}
-        <div className="bg-white rounded-lg shadow-md p-4">
-          <h3 className="text-xl font-semibold mb-2">Project One</h3>
-          <p className="text-gray-600 mb-4">
-            A brief description of the project goes here.
-          </p>
-          <a href="#" className="text-blue-500 hover:underline">
-            View Project
-          </a>
-        </div>
-        {/* Project 2 */}
-        <div className="bg-white rounded-lg shadow-md p-4">
-          <h3 className="text-xl font-semibold mb-2">Project Two</h3>
-          <p className="text-gray-600 mb-4">
-            A brief description of the project goes here.
-          </p>
-          <a href="#" className="text-blue-500 hover:underline">
-            View Project
-          </a>
-        </div>
-        {/* Project 3 */}
-        <div className="bg-white rounded-lg shadow-md p-4">
-          <h3 className="text-xl font-semibold mb-2">Project Three</h3>
-          <p className="text-gray-600 mb-4">
-            A brief description of the project goes here.
-          </p>
-          <a href="#" className="text-blue-500 hover:underline">
-            View Project
-          </a>
-        </div>
+    <section className="py-20">
+      <h2 className="mb-12 text-center text-4xl font-bold">
+        Featured Projects
+      </h2>
+
+      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {projects.map((project) => (
+          <div
+            key={project.title}
+            className="rounded-xl border border-slate-800 bg-slate-900 p-6 transition hover:-translate-y-1 hover:border-sky-500"
+          >
+            <h3 className="mb-4 text-xl font-semibold">{project.title}</h3>
+
+            <p className="mb-6 text-slate-400">{project.description}</p>
+
+            <Link
+              to="/projects"
+              className="font-medium text-sky-500 hover:text-sky-400"
+            >
+              Learn More →
+            </Link>
+          </div>
+        ))}
       </div>
-    </div>
+    </section>
   );
 }
 

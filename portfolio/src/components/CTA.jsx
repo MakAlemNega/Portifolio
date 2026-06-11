@@ -1,19 +1,26 @@
-import "../Styles.css";
+import { Link } from "react-router-dom";
+
 function CTA() {
   return (
-    <div>
-      <h2 className="text-3xl font-bold mb-6">
-        Interested in working together?
-      </h2>
-      <p className="text-gray-600 mb-4">
-        If you're looking for a passionate and skilled developer to bring your
-        projects to life, let's connect! I'm always open to new opportunities
-        and collaborations.
-      </p>
-      <a href="/contact" className="text-blue-500 hover:underline">
-        Get in Touch
-      </a>
-    </div>
+    <section className="py-20">
+      <div className="rounded-2xl border border-slate-800 bg-slate-900 p-12 text-center">
+        <h2 className="mb-6 text-4xl font-bold">
+          Interested in Working Together?
+        </h2>
+
+        <p className="mx-auto mb-8 max-w-2xl text-lg text-slate-400">
+          Whether you have a project, internship opportunity, freelance work, or
+          simply want to connect, I'd love to hear from you.
+        </p>
+
+        <Link
+          to="/contacts"
+          className="inline-block rounded-lg bg-sky-500 px-8 py-3 font-medium transition hover:bg-sky-600"
+        >
+          Get In Touch
+        </Link>
+      </div>
+    </section>
   );
 }
 
