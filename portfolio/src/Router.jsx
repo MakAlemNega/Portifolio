@@ -6,6 +6,7 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Projects from "./pages/Projects";
 import Contacts from "./pages/Contacts";
+import NotFound from "./pages/NotFound";
 
 const router = createBrowserRouter([
   {
@@ -28,6 +29,10 @@ const router = createBrowserRouter([
       {
         path: "contacts",
         element: <Contacts />,
+      },
+      {
+        path: "*",
+        element: <NotFound />,
       },
     ],
   },
