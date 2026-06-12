@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-
+import ProfilePicture from "../assets/B&W Profile.jpg";
 function Hero() {
   return (
     <section className="flex min-h-[85vh] items-center py-20">
@@ -46,8 +46,8 @@ function Hero() {
         </div>
 
         <div className="flex justify-center">
-          <div className="flex h-80 w-80 items-center justify-center rounded-full border-4 border-slate-800 bg-slate-900 text-slate-500">
-            Profile Image
+          <div className="h-90 w-90 overflow-hidden rounded-full border-5 border-slate-700">
+            <img src={ProfilePicture} alt="Description of image" />
           </div>
         </div>
       </div>

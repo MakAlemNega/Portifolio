@@ -4,7 +4,8 @@ function Skills() {
     "React",
     "Node.js",
     "Python",
-    "Django",
+    "HTML",
+    "CSS",
     "SQL",
     "Git",
   ];

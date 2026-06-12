@@ -13,9 +13,9 @@ function FeaturedProjects() {
         "Computer vision system for monitoring parking space availability.",
     },
     {
-      title: "Secure Office Network",
+      title: "A Digital Wedding Invitation Platform",
       description:
-        "Designed and documented a secure small-office network infrastructure.",
+        "A web application for creating and managing digital wedding invitations.",
     },
   ];
 

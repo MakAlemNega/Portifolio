@@ -4,11 +4,9 @@ function TechnicalSkills() {
     "React",
     "Node.js",
     "Python",
-    "Django",
     "SQL",
     "Git",
     "GitHub",
-    "Networking",
     "Linux",
   ];
 

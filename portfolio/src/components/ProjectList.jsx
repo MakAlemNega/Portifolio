@@ -7,7 +7,12 @@ function ProjectList() {
       description:
         "Mobile application that helps users locate nearby gas stations and check fuel availability.",
 
-      technologies: ["Flutter", "Firebase", "Mobile Development"],
+      technologies: [
+        "React-Native",
+        "Firebase",
+        "Node.JS",
+        "Mobile Development",
+      ],
 
       github: "#",
       demo: "#",
@@ -21,19 +26,19 @@ function ProjectList() {
 
       technologies: ["Python", "OpenCV", "Computer Vision"],
 
-      github: "#",
+      github: "https://github.com/MakAlemNega/Parking-Spot-Identifier",
       demo: "#",
     },
 
     {
-      title: "Small Office Secure Network",
+      title: "A Digital Wedding Invitation Platform",
 
       description:
-        "Designed and documented a secure network solution for a small office environment.",
+        "Designed and documented a digital platform for creating and sending wedding invitations.",
 
-      technologies: ["Networking", "Huawei", "Security"],
+      technologies: ["React", "Node.js", "MongoDB", "Web Development"],
 
-      github: "#",
+      github: "https://github.com/MakAlemNega/vowslink",
       demo: "#",
     },
   ];

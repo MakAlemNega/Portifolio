@@ -8,7 +8,7 @@ function PersonalInfo() {
 
         <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8">
           <p className="mb-4 text-lg leading-relaxed text-slate-300">
-            I'm Makbel Alemayehu, a Computer Science student and software
+            I'm Makbel Alemayehu, a Computer Science Graduate and software & web
             developer passionate about creating practical solutions through
             technology.
           </p>

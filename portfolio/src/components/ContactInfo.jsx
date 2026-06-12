@@ -16,19 +16,21 @@ function ContactInfo() {
         <div className="rounded-xl border border-slate-800 bg-slate-900 p-6">
           <h3 className="mb-2 text-xl font-semibold">Email</h3>
 
-          <p className="text-slate-400">your.email@example.com</p>
+          <p className="text-slate-400">makalemnega777@gmail.com</p>
         </div>
 
         <div className="rounded-xl border border-slate-800 bg-slate-900 p-6">
           <h3 className="mb-2 text-xl font-semibold">LinkedIn</h3>
 
-          <p className="text-slate-400">linkedin.com/in/yourprofile</p>
+          <p className="text-slate-400">
+            https://www.linkedin.com/in/makbel-alemayehu-34a53440a/
+          </p>
         </div>
 
         <div className="rounded-xl border border-slate-800 bg-slate-900 p-6">
           <h3 className="mb-2 text-xl font-semibold">GitHub</h3>
 
-          <p className="text-slate-400">github.com/yourusername</p>
+          <p className="text-slate-400">https://github.com/MakAlemNega</p>
         </div>
       </div>
     </section>

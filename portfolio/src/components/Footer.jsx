@@ -9,22 +9,25 @@ function Footer() {
 
           <div className="flex gap-6 text-sm">
             <a
-              href="#"
+              href="https://github.com/MakAlemNega"
               className="text-slate-400 transition hover:text-sky-500"
+              target="_blank"
             >
               GitHub
             </a>
 
             <a
-              href="#"
+              href="https://www.linkedin.com/in/makbel-alemayehu-34a53440a/"
               className="text-slate-400 transition hover:text-sky-500"
+              target="_blank"
             >
               LinkedIn
             </a>
 
             <a
-              href="#"
+              href="mailto:makalemnega777@gmail.com"
               className="text-slate-400 transition hover:text-sky-500"
+              target="_blank"
             >
               Email
             </a>

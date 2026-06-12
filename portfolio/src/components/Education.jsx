@@ -9,7 +9,7 @@ function Education() {
             Bachelor of Science in Computer Science
           </h3>
 
-          <p className="mb-2 text-slate-300">University Name</p>
+          <p className="mb-2 text-slate-300">CPU College</p>
 
           <p className="text-slate-400">
             Focused on software development, databases, networking, algorithms,
