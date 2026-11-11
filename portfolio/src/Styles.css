@@ -1,1 +1,369 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --bg: #0A0014;
+  --bg-elevated: #120024;
+  --fg: #E8FFE8;
+  --fg-muted: #6AFF6A;
+  --accent-primary: #00FF41;
+  --accent-secondary: #FFB000;
+  --border: #00FF41;
+  --border-dim: #004400;
+  --card: #120024;
+  --card-hover: #1A0033;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 16px;
+  line-height: 1.6;
+  background-color: var(--bg);
+  color: var(--fg);
+  min-height: 100vh;
+  position: relative;
+}
+
+/* CRT Scanline Overlay - Global */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+  opacity: 0.6;
+}
+
+/* Subtle vignette */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.4) 100%);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'VT323', monospace;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  color: var(--accent-primary);
+  text-shadow: 0 0 10px var(--accent-primary), 0 0 20px var(--accent-primary);
+}
+
+h1 { font-size: clamp(2.5rem, 8vw, 5rem); }
+h2 { font-size: clamp(2rem, 6vw, 3.5rem); }
+h3 { font-size: clamp(1.5rem, 4vw, 2.5rem); }
+
+p, span, li, a, button, input, textarea, label {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Links */
+a {
+  color: var(--accent-secondary);
+  text-decoration: none;
+  text-shadow: 0 0 5px var(--accent-secondary);
+  transition: color 0.15s, text-shadow 0.15s;
+}
+
+a:hover {
+  color: var(--accent-primary);
+  text-shadow: 0 0 10px var(--accent-primary), 0 0 20px var(--accent-primary);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Buttons */
+button {
+  font-family: 'VT323', monospace;
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  background: transparent;
+  border: 2px solid var(--accent-primary);
+  color: var(--accent-primary);
+  padding: 0.75rem 2rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  text-shadow: 0 0 5px var(--accent-primary);
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent-primary);
+  transform: translateX(-100%);
+  transition: transform 0.2s ease;
+  z-index: -1;
+}
+
+button:hover {
+  color: var(--bg);
+  border-color: var(--accent-primary);
+}
+
+button:hover::before {
+  transform: translateX(0);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Inputs */
+input, textarea {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1rem;
+  background: var(--bg-elevated);
+  border: 2px solid var(--border-dim);
+  color: var(--fg);
+  padding: 0.75rem 1rem;
+  width: 100%;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--fg-muted);
+  opacity: 0.5;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--accent-secondary);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Selection */
+::selection {
+  background: var(--accent-primary);
+  color: var(--bg);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-primary);
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-secondary);
+}
+
+/* Utility classes */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section {
+  padding: 4rem 0;
+}
+
+.text-center { text-align: center; }
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+.gap-8 { gap: 2rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-8 { margin-bottom: 2rem; }
+.mb-12 { margin-bottom: 3rem; }
+.mt-8 { margin-top: 2rem; }
+.w-full { width: 100%; }
+.max-w-3xl { max-width: 48rem; }
+.max-w-4xl { max-width: 56rem; }
+.max-w-7xl { max-width: 80rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.py-20 { padding-top: 5rem; padding-bottom: 5rem; }
+
+/* Card */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border-dim);
+  padding: 1.5rem;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.card:hover {
+  border-color: var(--accent-primary);
+  background: var(--card-hover);
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
+}
+
+/* Grid */
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
+.grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.gap-8 { gap: 2rem; }
+
+@media (max-width: 768px) {
+  .md\:grid-cols-2 { grid-template-columns: repeat(1, 1fr); }
+  .md\:grid-cols-3 { grid-template-columns: repeat(1, 1fr); }
+  .lg\:grid-cols-2 { grid-template-columns: repeat(1, 1fr); }
+  .lg\:grid-cols-3 { grid-template-columns: repeat(1, 1fr); }
+}
+
+@media (min-width: 769px) {
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .lg\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Badge / Tag */
+.badge {
+  display: inline-block;
+  border: 1px solid var(--border-dim);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.badge:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+/* Terminal cursor blink */
+@keyframes cursor-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.cursor::after {
+  content: '_';
+  animation: cursor-blink 1s infinite;
+  color: var(--accent-primary);
+  margin-left: 2px;
+}
+
+/* Typewriter effect */
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid var(--accent-primary);
+  animation: typewriter 2s steps(40, end) forwards, cursor-blink 1s infinite;
+}
+
+/* Phosphor glow */
+.glow {
+  text-shadow: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 20px currentColor;
+}
+
+.glow-green { color: var(--accent-primary); }
+.glow-amber { color: var(--accent-secondary); }
+
+/* Chromatic aberration */
+.chromatic {
+  text-shadow: 2px 0 #FF006E, -2px 0 #00FFFF;
+}
+
+/* Boot sequence lines */
+.boot-line {
+  opacity: 0;
+  animation: boot-line-in 0.3s ease forwards;
+}
+
+@keyframes boot-line-in {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Reduced motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  .boot-line,
+  .typewriter,
+  .cursor::after,
+  button::before,
+  .card,
+  a,
+  button,
+  input,
+  textarea {
+    animation: none !important;
+    transition: none !important;
+  }
+  .typewriter {
+    width: 100% !important;
+    border-right: none !important;
+  }
+  .cursor::after {
+    display: none;
+  }
+}

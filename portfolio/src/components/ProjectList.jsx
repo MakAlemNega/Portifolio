@@ -1,75 +1,26 @@
-import ProjectCard from "./ProjectCard";
+import { projects } from '../data/Projects';
+import ProjectCard from './ProjectCard';
 
-function ProjectList() {
-  const projects = [
-    {
-      title: "Gas Station Finder",
-      description:
-        "Mobile application that helps users locate nearby gas stations and check fuel availability.",
-
-      technologies: [
-        "React-Native",
-        "Firebase",
-        "Node.JS",
-        "Mobile Development",
-      ],
-
-      github: "#",
-      demo: "#",
-    },
-
-    {
-      title: "Parking Occupancy Detection",
-
-      description:
-        "Computer vision project designed to detect parking space occupancy in real time.",
-
-      technologies: ["Python", "OpenCV", "Computer Vision"],
-
-      github: "https://github.com/MakAlemNega/Parking-Spot-Identifier",
-      demo: "#",
-    },
-
-    {
-      title: "A Digital Wedding Invitation Platform",
-
-      description:
-        "Designed and documented a digital platform for creating and sending wedding invitations.",
-
-      technologies: ["React", "Node.js", "MongoDB", "Web Development"],
-
-      github: "https://github.com/MakAlemNega/vowslink",
-      demo: "#",
-    },
-  ];
-
+export default function ProjectList() {
   return (
-    <section className="py-20">
-      <div className="mb-12 text-center">
-        <p className="mb-2 font-medium text-sky-500">Portfolio</p>
+    <section className="section" aria-labelledby="projects-heading">
+      <div className="container">
+        <header className="mb-12 text-center">
+          <p className="mb-2 font-[VT323] text-lg text-[var(--accent-secondary)] tracking-widest">PORTFOLIO</p>
+          <h2 id="projects-heading" className="font-[VT323] text-4xl md:text-5xl glow glow-green">
+            ALL PROJECTS
+          </h2>
+          <p className="mt-4 max-w-2xl mx-auto text-[var(--fg-muted)]">
+            A collection of projects showcasing experience in software development, computer vision, and full-stack web applications.
+          </p>
+        </header>
 
-        <h1 className="mb-4 text-5xl font-bold">My Projects</h1>
-
-        <p className="mx-auto max-w-2xl text-lg text-slate-400">
-          A collection of projects showcasing my experience in software
-          development, networking, and problem solving.
-        </p>
-      </div>
-
-      <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-        {projects.map((project) => (
-          <ProjectCard
-            key={project.title}
-            title={project.title}
-            description={project.description}
-            technologies={project.technologies}
-            github={project.github}
-            demo={project.demo}
-          />
-        ))}
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
       </div>
     </section>
   );
 }
-
-export default ProjectList;

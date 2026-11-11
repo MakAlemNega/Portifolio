@@ -1,27 +1,30 @@
-import { Link } from "react-router-dom";
+import { NavLink } from 'react-router-dom';
 
-function CTA() {
+export default function CTA() {
   return (
-    <section className="py-20">
-      <div className="rounded-2xl border border-slate-800 bg-slate-900 p-12 text-center">
-        <h2 className="mb-6 text-4xl font-bold">
-          Interested in Working Together?
-        </h2>
+    <section className="section" aria-labelledby="cta-heading">
+      <div className="container">
+        <div className="max-w-2xl mx-auto text-center card relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-[var(--accent-primary)]/5 via-transparent to-[var(--accent-secondary)]/5" aria-hidden="true" />
+          <div className="relative p-8 md:p-12">
+            <p className="mb-2 font-[VT323] text-lg text-[var(--accent-secondary)] tracking-widest">COLLABORATION REQUEST</p>
+            <h2 id="cta-heading" className="mb-6 font-[VT323] text-4xl md:text-5xl glow glow-green">
+              WORK TOGETHER
+            </h2>
 
-        <p className="mx-auto mb-8 max-w-2xl text-lg text-slate-400">
-          Whether you have a project, internship opportunity, freelance work, or
-          simply want to connect, I'd love to hear from you.
-        </p>
+            <p className="mb-8 text-[var(--fg)] leading-relaxed">
+              Whether you have a project, internship opportunity, freelance work, or simply want to connect, I'd love to hear from you.
+            </p>
 
-        <Link
-          to="/contacts"
-          className="inline-block rounded-lg bg-sky-500 px-8 py-3 font-medium transition hover:bg-sky-600"
-        >
-          Get In Touch
-        </Link>
+            <NavLink
+              to="/contacts"
+              className="inline-flex items-center justify-center px-8 py-3 font-[VT323] text-lg tracking-wider border-2 border-[var(--accent-primary)] glow glow-green hover:bg-[var(--accent-primary)] hover:text-[var(--bg)] hover:glow-none transition-all"
+            >
+              INITIATE CONTACT
+            </NavLink>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
-
-export default CTA;

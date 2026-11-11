@@ -1,49 +1,64 @@
-import { Link } from "react-router-dom";
-function ProjectCard({ title, description, technologies, github, demo }) {
+export default function ProjectCard({ project }) {
   return (
-    <article className="group overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 transition-all duration-300 hover:-translate-y-2 hover:border-sky-500">
-      <div className="flex h-48 items-center justify-center border-b border-slate-800 bg-slate-950 text-slate-600">
-        Project Preview
-      </div>
+    <article className="card group relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-[var(--accent-primary)]/5 via-transparent to-[var(--accent-secondary)]/5 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
+      <div className="relative p-6">
+        <div className="mb-4 flex items-center gap-2">
+          <span className="px-2 py-0.5 font-[VT323] text-xs text-[var(--accent-secondary)] border border-[var(--accent-secondary)] glow glow-amber">
+            {project.year}
+          </span>
+          {project.featured && (
+            <span className="px-2 py-0.5 font-[VT323] text-xs text-[var(--accent-primary)] border border-[var(--accent-primary)] glow glow-green">
+              FEATURED
+            </span>
+          )}
+        </div>
 
-      <div className="p-6">
-        <h2 className="mb-3 text-2xl font-semibold text-white">{title}</h2>
+        <h3 className="mb-3 font-[VT323] text-2xl glow glow-green group-hover:glow-amber transition-all">
+          {project.title}
+        </h3>
 
-        <p className="mb-6 text-slate-400">{description}</p>
+        <p className="mb-6 text-[var(--fg)] leading-relaxed">
+          {project.description}
+        </p>
 
         <div className="mb-6 flex flex-wrap gap-2">
-          {technologies.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-md border border-slate-700 bg-slate-800 px-3 py-1 text-sm text-slate-300"
-            >
+          {project.technologies.slice(0, 5).map((tech) => (
+            <span key={tech} className="badge font-[VT323] text-xs">
               {tech}
             </span>
           ))}
+          {project.technologies.length > 5 && (
+            <span className="badge font-[VT323] text-xs text-[var(--accent-secondary)] border-[var(--accent-secondary)]">
+              +{project.technologies.length - 5}
+            </span>
+          )}
         </div>
 
-        <div className="flex gap-3">
-          <Link
-            href={github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium transition hover:border-sky-500 hover:text-sky-500"
-          >
-            GitHub
-          </Link>
+        <div className="flex flex-wrap gap-3 pt-4 border-t border-[var(--border-dim)]">
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 font-[VT323] text-sm tracking-wider border-2 border-[var(--border-dim)] text-[var(--fg-muted)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] hover:glow hover:glow-green transition-all"
+            >
+              GITHUB
+            </a>
+          )}
 
-          <Link
-            href={demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-lg bg-sky-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-sky-600"
-          >
-            Live Demo
-          </Link>
+          {project.demo && (
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 font-[VT323] text-sm tracking-wider border-2 border-[var(--accent-secondary)] text-[var(--accent-secondary)] glow glow-amber hover:bg-[var(--accent-secondary)] hover:text-[var(--bg)] hover:glow-none transition-all"
+            >
+              LIVE DEMO
+            </a>
+          )}
         </div>
       </div>
     </article>
   );
 }
-
-export default ProjectCard;

@@ -1,31 +1,36 @@
-function Skills() {
-  const skills = [
-    "JavaScript",
-    "React",
-    "Node.js",
-    "Python",
-    "HTML",
-    "CSS",
-    "SQL",
-    "Git",
-  ];
+export const skills = [
+  { name: 'JavaScript', level: 90, category: 'language' },
+  { name: 'TypeScript', level: 80, category: 'language' },
+  { name: 'Python', level: 85, category: 'language' },
+  { name: 'React', level: 90, category: 'framework' },
+  { name: 'Node.js', level: 85, category: 'framework' },
+  { name: 'Express', level: 80, category: 'framework' },
+  { name: 'React Native', level: 75, category: 'framework' },
+  { name: 'MongoDB', level: 80, category: 'database' },
+  { name: 'SQL', level: 75, category: 'database' },
+  { name: 'Firebase', level: 80, category: 'backend' },
+  { name: 'Git', level: 90, category: 'tool' },
+  { name: 'GitHub', level: 90, category: 'tool' },
+  { name: 'Linux', level: 75, category: 'tool' },
+  { name: 'Docker', level: 70, category: 'tool' },
+  { name: 'OpenCV', level: 70, category: 'library' },
+  { name: 'REST APIs', level: 85, category: 'architecture' },
+];
 
-  return (
-    <section className="py-20">
-      <h2 className="mb-10 text-center text-4xl font-bold">Technical Skills</h2>
+export const skillCategories = [
+  { id: 'language', label: 'LANGUAGES' },
+  { id: 'framework', label: 'FRAMEWORKS' },
+  { id: 'database', label: 'DATABASES' },
+  { id: 'backend', label: 'BACKEND' },
+  { id: 'tool', label: 'TOOLS' },
+  { id: 'library', label: 'LIBRARIES' },
+  { id: 'architecture', label: 'ARCHITECTURE' },
+];
 
-      <div className="flex flex-wrap justify-center gap-4">
-        {skills.map((skill) => (
-          <span
-            key={skill}
-            className="rounded-lg border border-slate-800 bg-slate-900 px-5 py-3 text-slate-300 transition hover:border-sky-500 hover:text-sky-500"
-          >
-            {skill}
-          </span>
-        ))}
-      </div>
-    </section>
-  );
+export function getSkillsByCategory(category) {
+  return skills.filter(s => s.category === category);
 }
 
-export default Skills;
+export function getAllCategories() {
+  return skillCategories;
+}

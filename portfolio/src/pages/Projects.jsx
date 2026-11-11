@@ -1,12 +1,11 @@
-import { Outlet } from "react-router";
-import ProjectList from "../components/ProjectList";
-export default function Projects() {
+import ProjectList from '../components/ProjectList';
+
+function Projects() {
   return (
     <div>
-      <>
-        <ProjectList />
-      </>
-      <Outlet />
+      <ProjectList />
     </div>
   );
 }
+
+export default Projects;

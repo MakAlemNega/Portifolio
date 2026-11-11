@@ -1,42 +1,44 @@
-import { Link } from "react-router-dom";
+import { NavLink } from 'react-router-dom';
 
-function Navigation() {
+export default function Navigation() {
+  const navItems = [
+    { path: '/', label: 'HOME' },
+    { path: '/about', label: 'ABOUT' },
+    { path: '/projects', label: 'PROJECTS' },
+    { path: '/contacts', label: 'CONTACT' },
+  ];
+
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <Link to="/" className="text-xl font-bold tracking-wide text-sky-500">
-          Makbel.dev
-        </Link>
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-[var(--border-dim)] bg-[var(--bg-elevated)]/95 backdrop-blur-sm">
+      <nav className="container flex items-center justify-between py-4" role="navigation" aria-label="Main navigation">
+        <NavLink
+          to="/"
+          className="font-[VT323] text-2xl tracking-wider glow glow-green"
+          aria-label="Makbel Alemayehu — Home"
+        >
+          MAKBEL.DEV
+        </NavLink>
 
-        <div className="flex items-center gap-6">
-          <Link to="/" className="text-slate-300 transition hover:text-sky-500">
-            Home
-          </Link>
-
-          <Link
-            to="/about"
-            className="text-slate-300 transition hover:text-sky-500"
-          >
-            About
-          </Link>
-
-          <Link
-            to="/projects"
-            className="text-slate-300 transition hover:text-sky-500"
-          >
-            Projects
-          </Link>
-
-          <Link
-            to="/contacts"
-            className="text-slate-300 transition hover:text-sky-500"
-          >
-            Contact
-          </Link>
-        </div>
+        <ul className="flex items-center gap-8" role="menubar">
+          {navItems.map((item) => (
+            <li key={item.path} role="none">
+              <NavLink
+                to={item.path}
+                role="menuitem"
+                className={({ isActive }) =>
+                  `font-[VT323] text-lg tracking-wider transition-colors ${
+                    isActive
+                      ? 'glow glow-green'
+                      : 'text-[var(--fg-muted)] hover:glow hover:glow-amber'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
       </nav>
     </header>
   );
 }
-
-export default Navigation;

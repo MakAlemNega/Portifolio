@@ -1,19 +1,15 @@
-import { Outlet } from "react-router";
+import PersonalInfo from '../components/PersonalInfo';
+import Education from '../components/Education';
+import Experience from '../components/Experience';
+import TechnicalSkills from '../components/TechnicalSkills';
 
-import PersonalInfo from "../components/PersonalInfo";
-import Education from "../data/Education";
-import Experience from "../data/Experience";
-import TechnicalSkills from "../components/TechnicalSkills";
 function About() {
   return (
     <div>
-      <>
-        <PersonalInfo />
-        <Education />
-        <Experience />
-        <TechnicalSkills />
-      </>
-      <Outlet />
+      <PersonalInfo />
+      <Education />
+      <Experience />
+      <TechnicalSkills />
     </div>
   );
 }
